@@ -1,4 +1,5 @@
 import { dialog, nativeImage } from 'electron'
+import { scaleRect } from '../shared/rect'
 import { takeFullscreenScreenshot } from './capture'
 import { openOverlay } from './overlay'
 import { savePng } from './save'
@@ -32,13 +33,7 @@ export function captureRegion(): Promise<void> {
         const rect = await openOverlay(png.toString('base64'), display)
         if (rect === null) return
 
-        const scale = display.scaleFactor
-        const cropped = nativeImage.createFromBuffer(png).crop({
-            x: Math.round(rect.x * scale),
-            y: Math.round(rect.y * scale),
-            width: Math.round(rect.width * scale),
-            height: Math.round(rect.height * scale)
-        })
+        const cropped = nativeImage.createFromBuffer(png).crop(scaleRect(rect, display.scaleFactor))
         await savePng(cropped.toPNG())
     })
 }
