@@ -1,7 +1,7 @@
-import type { ActionId, Settings } from '../shared/types'
+import type { ActionId, Rect, Settings } from '../shared/types'
 
 export interface OverlayApi {
-    crop(rect: { x: number; y: number; width: number; height: number }): void
+    crop(rect: Rect): void
     close(): void
     getImage(): Promise<string>
 }
