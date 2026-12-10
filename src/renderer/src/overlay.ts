@@ -1,14 +1,5 @@
-interface Rect {
-    x: number
-    y: number
-    width: number
-    height: number
-}
-
-interface Point {
-    x: number
-    y: number
-}
+import { rectFromPoints } from '../../shared/rect'
+import type { Point, Rect } from '../../shared/types'
 
 let currentRect: Rect = { x: 0, y: 0, width: 0, height: 0 }
 const start: Point = { x: 0, y: 0 }
@@ -31,15 +22,6 @@ const draw = (): void => {
     selectBox.style.top = currentRect.y + 'px'
     selectBox.style.width = currentRect.width + 'px'
     selectBox.style.height = currentRect.height + 'px'
-}
-
-function rectFromPoints(a: Point, b: Point): Rect {
-    return {
-        x: Math.min(a.x, b.x),
-        y: Math.min(a.y, b.y),
-        width: Math.abs(a.x - b.x),
-        height: Math.abs(a.y - b.y)
-    }
 }
 
 document.addEventListener('keydown', (event) => {

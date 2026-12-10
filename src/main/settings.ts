@@ -2,7 +2,7 @@ import { app } from 'electron'
 import { mkdir, readFile, writeFile } from 'fs/promises'
 import { join } from 'path'
 import type { Settings } from '../shared/types'
-import { settingsSchema } from '../shared/settingsSchema'
+import { parseSettings } from './parseSettings'
 
 function getSettingsPath(): string {
     return join(app.getPath('userData'), 'settings.json')
@@ -19,16 +19,16 @@ function getDefaults(): Settings {
 let current: Settings | null = null
 
 export async function loadSettings(): Promise<void> {
+    const defaults = getDefaults()
     try {
         const text = await readFile(getSettingsPath(), 'utf-8')
-        // Defaults fill in fields that older versions didn't have. A wrong type resets everything.
-        current = settingsSchema.parse({ ...getDefaults(), ...JSON.parse(text) })
+        current = parseSettings(text, defaults)
     } catch (error) {
         // ENOENT just means first start, no file yet.
         if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
             console.warn('Settings file is invalid, using defaults instead.', error)
         }
-        current = getDefaults()
+        current = defaults
     }
 }
 

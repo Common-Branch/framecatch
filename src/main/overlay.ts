@@ -1,13 +1,7 @@
 import { BrowserWindow, Display } from 'electron'
 import { join } from 'path'
 import { is } from '@electron-toolkit/utils'
-
-export interface Rect {
-    x: number
-    y: number
-    width: number
-    height: number
-}
+import type { Rect } from '../shared/types'
 
 export function openOverlay(image: string, activeMonitor: Display): Promise<Rect | null> {
     return new Promise((resolve) => {
