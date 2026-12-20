@@ -1,14 +1,19 @@
-import { writeFile } from 'fs/promises'
+import { mkdir, writeFile } from 'fs/promises'
 import { join } from 'path'
 import { getSettings } from './settings'
-import { mkdir } from 'fs/promises'
 
-export async function savePng(png: Buffer): Promise<string> {
+async function nextFilePath(extension: string): Promise<string> {
     const { saveFolder } = getSettings()
     await mkdir(saveFolder, { recursive: true })
-    const filename = `framecatch-${Date.now()}.png`
-    const file = join(saveFolder, filename)
+    return join(saveFolder, `framecatch-${Date.now()}.${extension}`)
+}
 
+export async function savePng(png: Buffer): Promise<string> {
+    const file = await nextFilePath('png')
     await writeFile(file, png)
     return file
+}
+
+export function recordingPath(): Promise<string> {
+    return nextFilePath('webm')
 }

@@ -5,7 +5,8 @@ import { createTray } from './tray'
 import { getSettings, loadSettings } from './settings'
 import { registerIpc } from './ipc'
 import { registerAction } from './hotkey'
-import { captureRegion, captureFullscreen } from './actions'
+import { captureRegion, captureFullscreen, toggleRecording } from './actions'
+import { getRecorderState, stopRecording } from './recorder'
 
 app.whenReady().then(async () => {
     await loadSettings()
@@ -19,11 +20,12 @@ app.whenReady().then(async () => {
     })
 
     createWindow()
-    createTray(showMainWindow)
+    createTray(showMainWindow, toggleRecording)
 
     const currentSettings = getSettings()
     registerAction('screenshot-region', currentSettings.screenshotRegionHotkey, captureRegion)
     registerAction('screenshot-full', currentSettings.screenshotFullHotkey, captureFullscreen)
+    registerAction('record-full', currentSettings.recordFullHotkey, toggleRecording)
 
     app.on('activate', () => {
         showMainWindow()
@@ -31,3 +33,12 @@ app.whenReady().then(async () => {
 })
 
 app.on('will-quit', () => globalShortcut.unregisterAll())
+
+let quitRequested = false
+
+app.on('before-quit', (event) => {
+    if (quitRequested || getRecorderState() === 'idle') return
+    quitRequested = true
+    event.preventDefault()
+    stopRecording().finally(() => app.quit())
+})

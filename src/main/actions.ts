@@ -2,6 +2,7 @@ import { dialog, nativeImage } from 'electron'
 import { scaleRect } from '../shared/rect'
 import { takeFullscreenScreenshot } from './capture'
 import { openOverlay } from './overlay'
+import { getRecorderState, startRecording, stopRecording } from './recorder'
 import { savePng } from './save'
 
 let busy = false
@@ -36,4 +37,18 @@ export function captureRegion(): Promise<void> {
         const cropped = nativeImage.createFromBuffer(png).crop(scaleRect(rect, display.scaleFactor))
         await savePng(cropped.toPNG())
     })
+}
+
+export async function toggleRecording(): Promise<void> {
+    const current = getRecorderState()
+    try {
+        if (current === 'idle') {
+            await startRecording()
+        } else if (current === 'recording') {
+            await stopRecording()
+        }
+    } catch (e) {
+        console.error("Couldn't record the screen:", e)
+        dialog.showErrorBox('Recording failed', e instanceof Error ? e.message : String(e))
+    }
 }

@@ -5,7 +5,8 @@ import { parseSettings } from './parseSettings'
 const defaults: Settings = {
     saveFolder: 'C:\\Pictures\\framecatch',
     screenshotRegionHotkey: 'CommandOrControl+Shift+S',
-    screenshotFullHotkey: 'CommandOrControl+Shift+F'
+    screenshotFullHotkey: 'CommandOrControl+Shift+F',
+    recordFullHotkey: 'CommandOrControl+Shift+R'
 }
 
 describe('parseSettings', () => {
@@ -13,12 +14,14 @@ describe('parseSettings', () => {
         const json = JSON.stringify({
             saveFolder: 'D:\\Shots',
             screenshotRegionHotkey: 'Alt+1',
-            screenshotFullHotkey: 'Alt+2'
+            screenshotFullHotkey: 'Alt+2',
+            recordFullHotkey: 'Alt+3'
         })
         expect(parseSettings(json, defaults)).toEqual({
             saveFolder: 'D:\\Shots',
             screenshotRegionHotkey: 'Alt+1',
-            screenshotFullHotkey: 'Alt+2'
+            screenshotFullHotkey: 'Alt+2',
+            recordFullHotkey: 'Alt+3'
         })
     })
 

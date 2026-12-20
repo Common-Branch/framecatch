@@ -1,4 +1,4 @@
-import { desktopCapturer, screen, Display } from 'electron'
+import { desktopCapturer, screen, Display, DesktopCapturerSource } from 'electron'
 
 export async function takeFullscreenScreenshot(): Promise<{ png: Buffer; display: Display }> {
     const activeMonitor = screen.getDisplayNearestPoint(screen.getCursorScreenPoint())
@@ -22,4 +22,18 @@ export async function takeFullscreenScreenshot(): Promise<{ png: Buffer; display
     const png = primarySource.thumbnail.toPNG()
 
     return { png: png, display: activeMonitor }
+}
+
+export async function getActiveScreenSource(): Promise<DesktopCapturerSource> {
+    const activeMonitor = screen.getDisplayNearestPoint(screen.getCursorScreenPoint())
+
+    const screens = await desktopCapturer.getSources({
+        types: ['screen'],
+        thumbnailSize: { width: 0, height: 0 }
+    })
+
+    const source = screens.find((s) => s.display_id === String(activeMonitor.id)) ?? screens[0]
+    if (!source) throw new Error('No screens available')
+
+    return source
 }

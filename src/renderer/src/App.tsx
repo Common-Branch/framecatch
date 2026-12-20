@@ -2,10 +2,14 @@ import { useEffect, useState } from 'react'
 import type { Settings } from '../../shared/types'
 import { HotkeyInput } from './HotkeyInput'
 
-type HotkeyField = 'screenshotRegionHotkey' | 'screenshotFullHotkey'
+type HotkeyField = 'screenshotRegionHotkey' | 'screenshotFullHotkey' | 'recordFullHotkey'
 type Conflict = { field: HotkeyField; accelerator: string }
 
-const hotkeyFields: HotkeyField[] = ['screenshotRegionHotkey', 'screenshotFullHotkey']
+const hotkeyFields: HotkeyField[] = [
+    'screenshotRegionHotkey',
+    'screenshotFullHotkey',
+    'recordFullHotkey'
+]
 
 function App(): React.JSX.Element {
     const [settings, setSettings] = useState<Settings | null>(null)
@@ -87,6 +91,13 @@ function App(): React.JSX.Element {
                 conflict={conflict?.field === 'screenshotFullHotkey'}
                 disabled={saving}
                 onChange={(accelerator) => handleHotkeyChange('screenshotFullHotkey', accelerator)}
+            />
+            <p>Fullscreen recording hotkey (press once to start, again to stop):</p>
+            <HotkeyInput
+                accelerator={shownAccelerator('recordFullHotkey')}
+                conflict={conflict?.field === 'recordFullHotkey'}
+                disabled={saving}
+                onChange={(accelerator) => handleHotkeyChange('recordFullHotkey', accelerator)}
             />
         </main>
     )

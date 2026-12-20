@@ -12,7 +12,8 @@ function getDefaults(): Settings {
     return {
         saveFolder: join(app.getPath('pictures'), 'framecatch'),
         screenshotRegionHotkey: 'CommandOrControl+Shift+S',
-        screenshotFullHotkey: 'CommandOrControl+Shift+F'
+        screenshotFullHotkey: 'CommandOrControl+Shift+F',
+        recordFullHotkey: 'CommandOrControl+Shift+R'
     }
 }
 

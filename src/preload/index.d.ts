@@ -6,6 +6,16 @@ export interface OverlayApi {
     getImage(): Promise<string>
 }
 
+export interface RecorderApi {
+    writeChunk(data: Uint8Array): Promise<void>
+    ended(failure: string | null): void
+}
+
+export interface FramecatchRecorder {
+    start(): Promise<void>
+    stop(): void
+}
+
 export interface SettingsApi {
     getSettings(): Promise<Settings>
     // Returns the hotkeys that failed to register. An empty array means it was saved.
@@ -18,6 +28,8 @@ export interface SettingsApi {
 declare global {
     interface Window {
         overlayApi: OverlayApi
+        recorderApi: RecorderApi
+        framecatchRecorder: FramecatchRecorder
         settingsApi: SettingsApi
     }
 }

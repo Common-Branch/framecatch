@@ -9,7 +9,8 @@ export default defineConfig({
             rolldownOptions: {
                 input: {
                     index: resolve('src/preload/index.ts'),
-                    overlay: resolve('src/preload/overlay.ts')
+                    overlay: resolve('src/preload/overlay.ts'),
+                    recorder: resolve('src/preload/recorder.ts')
                 }
             }
         }
@@ -25,7 +26,8 @@ export default defineConfig({
             rolldownOptions: {
                 input: {
                     index: resolve('src/renderer/index.html'),
-                    overlay: resolve('src/renderer/overlay.html')
+                    overlay: resolve('src/renderer/overlay.html'),
+                    recorder: resolve('src/renderer/recorder.html')
                 }
             }
         }

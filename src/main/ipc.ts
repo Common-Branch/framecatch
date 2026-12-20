@@ -2,15 +2,22 @@ import { dialog, ipcMain } from 'electron'
 import { settingsSchema } from '../shared/settingsSchema'
 import { getSettings, saveSettings } from './settings'
 import { applyHotkeys, pauseHotkeys, resumeHotkeys } from './hotkey'
-import { captureRegion, captureFullscreen } from './actions'
+import { captureRegion, captureFullscreen, toggleRecording } from './actions'
+import { registerRecorderIpc } from './recorder'
 
 export function registerIpc(): void {
+    registerRecorderIpc()
+
     ipcMain.handle('settings:get', () => getSettings())
 
     ipcMain.handle('settings:save', async (_event, input: unknown) => {
         const next = settingsSchema.parse(input)
-        // TODO: compare every pair once there are more than two hotkeys.
-        if (next.screenshotRegionHotkey === next.screenshotFullHotkey) {
+        const accelerators = [
+            next.screenshotRegionHotkey,
+            next.screenshotFullHotkey,
+            next.recordFullHotkey
+        ]
+        if (new Set(accelerators).size !== accelerators.length) {
             throw new Error('Invalid settings')
         }
 
@@ -24,6 +31,11 @@ export function registerIpc(): void {
                 id: 'screenshot-full',
                 accelerator: next.screenshotFullHotkey,
                 handler: captureFullscreen
+            },
+            {
+                id: 'record-full',
+                accelerator: next.recordFullHotkey,
+                handler: toggleRecording
             }
         ])
 
